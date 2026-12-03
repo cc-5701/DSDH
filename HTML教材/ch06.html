@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>第6章 模块六　社会网络分析 · 数字教材</title>
+<title>第6章 　社会网络分析 · 数字教材</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +14,7 @@
       <a href="index.html">门户</a>
       <a href="ch05.html">上一章</a>
       <a href="ch07.html">下一章</a>
+      <a href="https://github.com/DSDH-Python/DSDH">仓库</a>
     </nav>
   </div>
 </header>
@@ -22,64 +23,101 @@
   <aside class="side">
 <h4>第 6 章 目录</h4>
 <a href="#lead" class="cur">导语与学习目标</a>
-<span class="navpart p1">第一部分　课程导学</span>
-<a href="#s66">6.6　伦理坐标：网络也会偏见（本模块核心能力）</a>
-<a href="#s611">6.11　思政融入（课程思政）</a>
-<span class="navpart p2">第二部分　课程内容</span>
-<a href="#s61">6.1　关系即数据</a>
-<a href="#s62">6.2　图的语言：节点、边、度、路径</a>
-<a href="#s63">6.3　中心性：谁是关键节点</a>
-<a href="#s64">6.4　社群发现：凝聚子群</a>
-<a href="#s65">6.5　文本 × 网络：从共现到引文</a>
-<a href="#s67">6.7　第一次动手：建一张人物关系网</a>
-<a href="#s68">6.8　第二次动手：算中心性，找“关键人物”</a>
-<a href="#s610">6.10　思考题</a>
-<span class="navpart p3">第三部分　拓展练习</span>
-<a href="#sec11">模块六·学术前沿：OpenAlex / DBLP / arXiv / CrossRef / CORE 实证文献（V2.1）</a>
-<a href="#sec12">模块六·中文核心期刊文献实证（V2.2·19 种图情档核心期刊）</a>
-<span class="navpart p4">第四部分　本章小结</span>
-<a href="#s69">6.9　本章小结</a>
+<a href="#s60">6.0 思政导入</a>
+<a href="#s61">6.1 关系即数据</a>
+<a href="#s62">6.2 图的语言：节点、边、度、路径</a>
+<a href="#s63">6.3 中心性：谁是关键节点</a>
+<a href="#s64">6.4 社群发现：凝聚子群</a>
+<a href="#s65">6.5 文本 × 网络：从共现到引文</a>
+<a href="#s66">6.6 伦理坐标：网络也会偏见（本章核心能力）</a>
+<a href="#s67">6.7 综合实践：构建关系网络并分析关键节点</a>
+<a href="#s68">6.8 本章小结与思考</a>
+<a href="#s69">6.9 学术前沿与延伸阅读</a>
   </aside>
   <main class="content">
-<h1>第 6 章　模块六　社会网络分析</h1>
-<div class="callout quote" id="lead"><p><b>学习目标</b>：完成本模块后，你应能（1）用节点与边表示一批人物/机构关系；（2）解释度中心性、介数中心性各自回答什么问题；（3）用社群发现识别凝聚子群；（4）指出网络分析自身可能放大的偏见。</p></div>
+<h1>第 6 章　　社会网络分析</h1>
+<div class="callout quote" id="lead"><p><b>学习目标</b>：完成本章后，你应能<br>（1）用节点与边表示一批人物/机构关系；<br>（2）解释度中心性、介数中心性各自回答什么问题；<br>（3）用社群发现识别凝聚子群；<br>（4）指出网络分析自身可能放大的偏见。</p></div><h3 class="sec-h" id="s60">6.0 思政导入</h3>
+<div class="kbcase"><div class="callout quote"><p><b>思政融入（课程思政）</b>：从师承、交游与民族交往的网络中，常能看到<b>中华民族交往交流交融</b>的历史脉络。用社会网络方法呈现这种“多元一体”的联结，既是对历史的尊重，也有助于今天<b>中华民族共同体意识</b>的培育——方法服务于对团结与统一的深刻理解。</p></div>
+<div class="callout quote"><p><b>思政案例（课程思政示范案例 / AI 思政课 知识库）</b>：可参照《数据结构与算法》课程思政以“队列”类比抗疫秩序的案例——方法的有序，映射着社会对公平与共同体的追求。</p></div></div>
 <figure class="chapter-figure"><img src="../assets/dsdh/ch06_diagram.png" alt="人物、师承、社群与文本构成的社会网络示意图"><figcaption>社会网络分析：节点、关系边与社群结构</figcaption></figure>
 <span class="mod mod-lead">导学</span>
-<h3 class="sec-h" id="s66">6.6 伦理坐标：网络也会偏见（本模块核心能力）</h3>
-<ul><li><b>抽样偏差</b>：被数字化、被研究得多的人物更"中心"，沉默者天然边缘；</li><li><b>缺失关系</b>：信件散佚、著者不详，会让真实枢纽"消失"；</li><li><b>被代表</b>：用"中心性高"暗示"更重要"，是把结构当价值。</li></ul>
-<div class="callout quote"><p><b>一条红线</b>：不把"网络中心"直接等同于"历史重要"；呈现中心性时同步说明数据覆盖的局限。</p></div>
-<div class="kbcase"><h4>6.11 思政融入（课程思政）</h4><div class="callout quote"><p><b>思政融入（课程思政）</b>：从师承、交游与民族交往的网络中，常能看到<b>中华民族交往交流交融</b>的历史脉络。用社会网络方法呈现这种“多元一体”的联结，既是对历史的尊重，也有助于今天<b>中华民族共同体意识</b>的培育——方法服务于对团结与统一的深刻理解。</p></div>
-<div class="callout quote"><p><b>思政案例（课程思政示范案例 / AI 思政课 知识库）</b>：可参照《数据结构与算法》课程思政以“队列”类比抗疫秩序的案例——方法的有序，映射着社会对公平与共同体的追求。</p></div></div>
-<h2 class="part p2" id="part2">第二部分　课程内容</h2>
-<span class="mod mod-theory">理论</span>
 <h3 class="sec-h" id="s61">6.1 关系即数据</h3>
-<p>模块二把"关系类"单列，因为它回答的是"谁和谁连在一起"——这是单条记录答不了的。家谱、师承、交游、引文、书信往来，本质都是网络。</p>
+<p>第 2 章把"关系类"数据单列，因为它回答的是"谁和谁连在一起"——这是单条记录答不了的。家谱、师承、交游、引文、书信往来，本质都是网络。但关系不是从数据表里自然长出来的：研究者必须先规定什么算"交游"（同席、互通信件、互相引用，还是仅在同一文本中出现），再说明每条关系由哪种史料支持。</p>
+<table class="gtable"><thead><tr><th>关系类型 / 经典案例</th><th>研究目的</th><th>数据来源</th><th>数据表现形式</th></tr></thead><tbody>
+<tr><td><b>家谱：佛罗伦萨美第奇家族的崛起</b><br>Padgett 与 Ansell，<i>Robust Action and the Rise of the Medici, 1400–1434</i>（1993）</td><td>解释美第奇为何能在佛罗伦萨不同派系之间取得政治地位，考察婚姻、经济与庇护关系的多重嵌入，而非只用人物传记说明权力来源。</td><td>1400—1434 年佛罗伦萨税册、婚姻档案、贷款与商业记录、政治派系及庇护材料；研究者将资料整理为约 92 个精英家族及其关系。</td><td>节点为家族；婚姻、贸易、贷款、庇护等分层为不同类型的边。以多重网络、块模型和家族联结图比较“同一节点连接于不同网络”所形成的政治位置。</td></tr>
+<tr><td><b>师承：哲学思想的代际链条</b><br>Randall Collins，<i>The Sociology of Philosophies</i>（1998）</td><td>比较中国、古希腊、印度、伊斯兰世界与欧洲等思想传统，解释哲学流派如何在师徒、论争与“注意力空间”中形成和衰落。</td><td>哲学史著作、人物传记、学校与讲学记录、著作引用及思想争论材料；把跨世纪的人物关系整理成思想谱系。</td><td>节点为思想家，边为师承、影响、争论或门派联系，必要时加入年代。以跨时间的有向关系图、流派分叉与长链呈现知识传承和学派分化。</td></tr>
+<tr><td><b>交游：弱关系与求职机会</b><br>Mark Granovetter，<i>The Strength of Weak Ties</i>（1973）</td><td>检验为什么较少互动的熟人关系有时比亲密朋友更能连接不同社交圈，并为求职者带来新信息与机会。</td><td>求职者访谈与问卷，记录求职者与提供岗位信息者的身份、既有联系及见面频率，区分亲密朋友、普通熟人等关系。</td><td>节点为求职者及其联系人；边按“经常、偶尔、很少”联系划分强度，形成个人中心网络。图中可用边粗细表示互动频率，用桥梁位置说明信息跨群体传播。</td></tr>
+<tr><td><b>引文：科学论文网络</b><br>Derek J. de Solla Price，<a href="https://doi.org/10.1126/science.149.3683.510"><i>Networks of Scientific Papers</i></a>（1965）</td><td>研究科学文献如何积累、何以形成可识别的研究前沿，并检验引文为何呈现集中分布以及对较早论文的选择性回溯。</td><td>期刊论文及其参考文献，按发表年份、引用次数和被引文献年龄建立统计与网络样本；后来研究也以大型引文索引扩展这种方法。</td><td>节点为论文或作者；“A 引用 B”是一条从新文献指向旧文献的有向、按时序排列的边。可用引文图、入度分布、共被引矩阵与时间层图呈现研究前沿和知识谱系。</td></tr>
+<tr><td><b>书信往来：早期近代“文人共和国”</b><br>斯坦福大学 <a href="http://republicofletters.stanford.edu/"><i>Mapping the Republic of Letters</i></a>（2008 年起）</td><td>重建欧洲学者跨地域、跨语言的知识交流网络，追问思想、人物与书籍如何沿通信线路传播，以及哪些节点连接不同城市和学术圈。</td><td>伏尔泰、富兰克林、Erasmus 等人物的书信目录、寄收人、日期、地点与馆藏档案；相关子项目亦整合书信内容、共同引用及地理信息。</td><td>节点为寄信人、收信人或地点；边记录通信，方向为寄—收，权重可用信件数表示，时间可切片。常以社会网络图、地理流向图、时间轴与共引网络联合呈现。</td></tr>
+</tbody></table>
+<p><b>阅读这张表的关键</b>：同样叫“关系”，家谱重在亲缘边，师承重在有向影响，交游需说明互动强度，引文天然具有方向和时间顺序，书信则同时携带寄收人、地点与日期。转换前必须明确关系定义；不要把五类材料直接合并成一张“谁和谁有关”的泛化网络。</p>
+<p><strong>真实案例：19 世纪波兰科学家在拉丁美洲的跨国网络。</strong> Kaye（2024）从一张 1874 年利马合影出发，结合迁移者的书信、出版物及共同出现的报刊记录，重建波兰科学专业人士在秘鲁及更广地域中的联系。这个案例把照片、文本和人物传记放在同一证据链里；它也提醒我们，照片中的九人并不等于网络中的全部成员。</p>
 <span class="mod mod-theory">理论</span>
 <h3 class="sec-h" id="s62">6.2 图的语言：节点、边、度、路径</h3>
-<ul><li><b>节点（node）</b>：一个人、一本书、一个机构；</li><li><b>边（edge）</b>：两者间的关系（师—徒、引—被引、寄—信）；</li><li><b>度（degree）</b>：一个节点连了几条边，越高越"活跃"；</li><li><b>路径</b>：两节点间的最短连线，衡量"隔几度"。</li></ul>
+<ul>
+<li><strong>节点（node）</strong>：一个人、一本书、一个机构；</li>
+<li><strong>边（edge）</strong>：两者间有定义的关系（师—徒、引—被引、寄—信）。有方向的引用边与无方向的共同署名边不能混为一谈；</li>
+<li><strong>度（degree）</strong>：一个节点连接的边数；加权网络还可计算加权度，但"联系多"不等于"历史影响大"；</li>
+<li><strong>路径</strong>：两节点间依规则连接的路线。最短路径依赖关系是否有向、边权如何解释，以及网络是否缺失。</li>
+</ul>
+<p>实际建网时要声明节点唯一标识、边的方向、时间范围、关系类型和证据来源。若"甲给乙写信"与"甲乙同见于一篇记载"都压成同一种边，图就会隐藏证据强弱与含义差异。</p>
 <span class="mod mod-theory">理论</span>
 <h3 class="sec-h" id="s63">6.3 中心性：谁是关键节点</h3>
-<ul><li><b>度中心性</b>：朋友最多者，往往是网络枢纽；</li><li><b>介数中心性</b>：处在"必经之路"上的人，控制信息流转（如串联两个学派的中间人）；</li><li><b>接近中心性</b>：离所有人平均最近者，消息传得最快。</li></ul>
-<p>三种中心性常不一致：一个"朋友多"的人未必是"桥梁"。读网络要先问"你关心的中心性是哪一种"。</p>
+<ul>
+<li><strong>度中心性</strong>：直接邻居数量，可描述直接联系的广度；孤立节点、资料覆盖量和关系定义都会影响排名。</li>
+<li><strong>介数中心性</strong>：节点处在多少对其他节点的最短路径上，可提示结构桥接位置；它不证明此人有意"控制"信息。</li>
+<li><strong>接近中心性</strong>：到其他可达节点的平均最短距离；网络断开时需说明算法如何处理不可达节点，或改用调和中心性。</li>
+</ul>
+<p>三种中心性常不一致：一个"朋友多"的人未必是"桥梁"。研究者应先把"关键"翻译成可检验的问题，再选择指标，并与传记、文本记录或人工抽样交叉核对。中心性是特定网络和口径下的结构描述，不是人物价值榜。</p>
 <span class="mod mod-theory">理论</span>
 <h3 class="sec-h" id="s64">6.4 社群发现：凝聚子群</h3>
-<p>社群发现算法把"内部连得密、外部连得疏"的节点聚成一团。对宋代诗人交游网跑社群发现，可能析出"江西诗派""洛党"等隐性圈子——比人工翻文集快得多（见本模块 V2.1 的 <i>Poet-Composer Collaborations in Modern Egyptian Song</i>、<i>Text Mining and Social Network Analysis</i>）。</p>
+<p>社群发现算法尝试把"内部连接相对密、外部连接相对疏"的节点聚成一团。常见方法包括模块度优化和 Leiden/Louvain 等算法，但结果会随边的定义、分辨率参数、随机种子和样本范围改变；输出社群不能自动等同于真实历史派别。</p>
+<p><strong>经典参照：Zachary 空手道俱乐部网络。</strong> 这份由真实社团互动记录构成的小型网络，常用于说明网络分裂、社群划分与算法比较。它是一个特定社团的经典基准，不应被当作所有社会网络都会清楚分成几团的证明。</p>
+<p>近年数字人文研究更强调网络的情境与不确定性：Kaye（2024）讨论如何用社会网络和数字工具从跨国迁移材料拼接历史"大图景"；Conroy 等（2024）则提出在人文网络图中表达关系确定程度的方式。二者共同提醒我们：社群图需要同时展示证据覆盖和不确定性，而不只展示颜色分组。</p>
+<figure>
+  <img src="../assets/dsdh/ch06_network_uncertainty.svg" alt="以节点颜色表示两个社群、实线表示史料明确关系、虚线表示待核实关系的网络示意图">
+  <figcaption>网络示意图：边的确定程度也应成为可见信息；节点和连线为概念演示，不对应实测历史人物数据。</figcaption>
+</figure>
 <span class="mod mod-theory">理论</span>
 <h3 class="sec-h" id="s65">6.5 文本 × 网络：从共现到引文</h3>
-<p>网络常由文本而来：同一篇文章共现的词→词网；互相引用的文献→引文网；同一信件出现的人名→交游网。文本挖掘（模块四）产出的实体，正是这里节点的原料。</p>
+<p>网络常由文本而来：同一篇文章共现的词可组成词网；互相引用的文献构成引文网；信件中可确认的寄收关系构成人物网络。第 4 章的命名实体识别可以提供候选人物，但"同一段落出现"只是共现，不等于两人相识或有直接关系。</p>
+<p>因此要保留从图到原文的回溯：每条边附上来源、页码/段落、日期、抽取方法及置信度；对自动抽取的关系做人工抽查，并比较不同共现窗口或关系阈值下的网络变化。把文本证据转成关系时，需区分作者原文、编者注和后人研究。</p>
 <span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s67">6.7 第一次动手：建一张人物关系网</h3>
-<div class="callout quote"><p><b>小练习 6.1（网络分析）</b>：取模块四 NER 抽出的人物—地点/人物—人物对，用 <code>networkx</code> 建一张小网，计算度中心性，找出前三"枢纽"，并手判它们是否真的重要。本模块 V2.2 的《基于用户关系管理的高校图书馆数字学术服务重塑》《基于开源情报的军事知识图谱问答智能服务研究》展示了"关系数据→服务/问答"的落地，可对照你这张网的潜在用途。</p></div>
+<h3 class="sec-h" id="s66">6.6 伦理坐标：网络也会偏见（本章核心能力）</h3>
+<ul>
+<li><strong>抽样偏差</strong>：被数字化、被研究得多的人物更"中心"，沉默者天然边缘；</li>
+<li><strong>缺失关系</strong>：信件散佚、著者不详，会让真实枢纽"消失"；</li>
+<li><strong>关系不确定</strong>：同名消歧错误、间接转述或资料日期不明，都会把猜测画成确定连线；</li>
+<li><strong>被代表</strong>：用"中心性高"暗示"更重要"，是把结构当价值；网络边界也可能排除不符合既定定义的人和群体。</li>
+</ul>
+<p>近三年研究证据：Conroy 等在 <em>Frontiers in Communication</em>（2024）讨论如何将模糊、概率性的人文资料呈现在网络可视化中，提出把不确定性编码进连线或节点标记。Kaye 在 <em>BJHS Themes</em>（2024）以波兰科学专业人士的迁移网络为例，展示如何综合照片、书信与出版物，同时处理局部史料与跨国"大图景"之间的尺度问题：<a href="https://doi.org/10.1017/bjt.2024.5">Kaye, 2024</a>；<a href="https://doi.org/10.3389/fcomm.2023.1305137">Conroy et al., 2024</a>。</p>
+<blockquote>
+<p><strong>一条红线</strong>：不把"网络中心"直接等同于"历史重要"；呈现中心性时同步说明数据覆盖的局限。</p>
+</blockquote>
+<h3 class="sec-h" id="s67">6.7 综合实践：构建关系网络并分析关键节点</h3>
+<h4>任务一：从材料建立人物关系网</h4>
+<div class="callout quote"><p><b>小练习 6.1（网络分析）</b>：取第4章 NER 抽出的人物—地点 / 人物—人物关系，回到原文核实后，用 <code>networkx</code> 建一张小网。本章 V2.2 的《基于用户关系管理的高校图书馆数字学术服务重塑》《基于开源情报的军事知识图谱问答智能服务研究》展示了"关系数据→服务 / 问答"的落地，可对照思考你所建网络的用途。</p></div>
+<h4>任务二：比较中心性并解释“关键人物”</h4>
+<ul><li><b>目标</b>：在任务一建好的人物关系网上，量化谁最核心。</li><li><b>步骤</b>：<ol><li>用 networkx 计算 degree / betweenness / closeness；</li><li>排序取 Top 5；</li><li>检查“度数最高”是否等于“最关键”，举一个反例；</li><li>做社群发现（community detection）；</li><li>写 150 字结论。</li></ol></li><li><b>工具</b>：networkx。</li><li><b>产出</b>：中心性排序表 + 社群划分 + 结论。</li><li><b>评价量规</b>：三种中心性正确（40%）、反例有见地（30%）、结论清晰（30%）。</li></ul>
+<h4>任务三：用“完全图”检验“普遍联系”</h4>
+<ul><li><b>研究命题</b>：高中政治提出“事物是普遍联系的”，管理学的“强迫联系法”要求把看似无关的对象主动组合，寻找新的关联。以全班同学为节点，建立密度为 100% 的无向网络，检验“可以建立联系”与“证据足以支持联系”是否是同一回事。</li><li><b>节点与边界</b>：以<a href="../分组空间/分组名单.md">课堂分组名单</a>和当日到课名单为准，先消除重复记录并用学号或匿名编号区分同名者；一人对应一个节点。区分两层边：<b>课堂访谈层</b>必须覆盖全部配对；<b>实质关联层</b>只记录双方确认、可核查的联系。只记录课程学习、兴趣、能力、资料和观点层面的公开信息，不采集家庭住址、健康、私人关系等敏感数据。</li><li><b>完成条件</b>：若有效节点数为 <i>n</i>，每位同学均须与其他 <i>n</i>−1 人完成一次访谈；总边数必须为 <code>n × (n−1) / 2</code>。因此每个节点度为 <code>n−1</code>，无向简单图密度为 1。采用循环配对制分轮进行：每轮同时开展约 <i>n</i>/2 组对话，共 <i>n</i> 或 <i>n</i>−1 轮即可覆盖全部配对；每轮两分钟，必要时分两次课完成。缺少任意一对，均不能称“100% 密度”。</li><li><b>强迫联系规则</b>：每对同学用“共同点—差异点—桥梁”访谈：① 找出一个真实、可核实的共同兴趣、课程经历或协作需求；② 找出一个能力、方法或观点差异；③ 用一条桥梁把二者连接起来，例如“A 提供资料，B 提供方法”“A 的观点补充 B 的反例”或“二人引用同一文本作不同论证”。</li><li><b>异质性约束</b>：不得把“同班同学”或“都参加过本课程”包装成全部边的统一含义。每条基础边必须填写<b>方向、关系类型、主题、共同点、差异点、桥梁、来源/确认方式</b>；全班优先分配当前最少出现的关系类型，尽量使不同类型均衡。若访谈结束后双方仍未发现实质关联，则访谈层保留一条边、实质关联层标为“未证实”，不得把推测写成关系。</li><li><b>有向与无向</b>：合作、同乡、同学、同门等可对称往返的关系，一般记为无向边；引用—被引用、推荐—被推荐、提供—获得资料、传播—接收观点等含有来源、去向或先后次序的关系，记为 A→B 等有向边。为使课堂密度计算有统一口径，100% 完全图只指无向的“已访谈”层；有向关系作为另一张图单独计算出度、入度和有向密度，禁止直接混入无向密度。</li><li><b>工具建议</b>：绘图与验证推荐使用 <code>NetworkX</code> 或 <code>Gephi</code>。NetworkX 适合检验节点、配对、缺边、密度、中心性和导出统计结果；Gephi 适合导入节点/边表，按方向、类型、权重过滤并调整布局。二者均须保留原始 CSV 或 GEXF/GraphML，避免仅提交视觉化截图。</li></ul>
+<div class="table-responsive"><table class="gtable auto-fit"><thead><tr><th>阶段 / 对应内容</th><th>具体操作</th><th>提交证据</th></tr></thead><tbody>
+<tr><td>① 定义节点与关系<br>6.1—6.2</td><td>统一节点 ID、边定义与数据字典。将关系限定为“课程资源、兴趣、能力、观点、协作、传播”六类，每条边选择一个主类型；区分有向的信息流与无向的共同参与。</td><td>节点表、边属性字典、匿名编号规则、完整的“什么算一条边”说明。</td></tr>
+<tr><td>② 采集异质关系<br>6.1—6.2、6.5</td><td>完成“共同点—差异点—桥梁”访谈。每对同学建立一条基础边，并记录一句可复核短证据；来自文本、选题或消息的关系，应保留标题、段落/位置与日期。另用 <code>direction</code> 标记无向、有向或有向互惠。</td><td>边表字段：<code>source,target,direction,type,topic,commonality,difference,bridge,evidence,confirmed</code>；同时提交缺失配对清单。</td></tr>
+<tr><td>③ 验证完全图与路径<br>6.2—6.3</td><td>用 NetworkX 检查自环、重复边和缺边，计算 <code>number_of_edges()</code>、<code>density()</code> 与 <code>degree()</code>；导入 Gephi 进行布局核对。分别比较无向 graph 与有向 DiGraph 的中心性，不能把入度与度中心性混为一谈。</td><td>访谈层密度为 1、缺边数为 0；无向度及有向出度/入度表；Gephi 或 NetworkX 图形，以及结构指标失去区分力的说明。</td></tr>
+<tr><td>④ 按关系属性分析社群<br>6.4—6.5</td><td>结构完全图无法仅凭连接有无区分社群，因此分别按六类边、主题相似度或来源类型过滤、赋权或分层；只保留访谈/文本支持的属性，不根据相邻节点推造关系。</td><td>至少两张按关系类型过滤的子图、社群划分、参数说明，以及与现实小组重合情况的比较。</td></tr>
+<tr><td>⑤ 反思联系、异质与偏见<br>6.1—6.5 + 伦理</td><td>说明 100% 密度来自课堂任务设计，不代表全员关系亲密或影响力相同；检查主动表态、记录详略、默认关系类型造成的偏差，并互相核对确认结果。</td><td>隐私与偏差检查表、至少三条数据修改记录、150 字结论。</td></tr>
+</tbody></table></div>
+<p><b>示例</b>：匿名编号 S03—S17 的主关系类型为“课程资源”，共同点是都研究宋代材料，差异点是 S03 更关注人物年表而 S17 更关注传抄谱系，桥梁是“用前者的时间轴核对后者的师承关系”。证据字段注明双方确认及资料名称。不要只写“二人都喜欢数字人文”，因为这种边不能复核。</p>
+<p><b>讨论</b>：完全图让每个人在结构上彼此可达，却不代表联系同质、同等重要或真实稳定。请回答：⑴ 联系是否因任务机制被“强迫生成”；⑵ 异质信息为何藏在边属性而不只是节点数或边数中；⑶ “普遍联系”如何转化为可操作、可证伪且有边界的数据问题。<b>评价量规</b>：结构与密度验收（25%）、关系证据可核查（25%）、异质关系设计与类型平衡（25%）、中心性/社群解释（15%）、隐私与偏差反思（10%）。</p>
 <span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s68">6.8 第二次动手：算中心性，找“关键人物”</h3>
-<ul><li><b>目标</b>：在 6.7 建好的人物关系网上，量化谁最核心。</li><li><b>步骤</b>：<ol><li>用 networkx 计算 degree / betweenness / closeness；</li><li>排序取 Top 5；</li><li>检查“度数最高”是否等于“最关键”，举一个反例；</li><li>做社群发现（community detection）；</li><li>写 150 字结论。</li></ol></li><li><b>工具</b>：networkx。</li><li><b>产出</b>：中心性排序表 + 社群划分 + 结论。</li><li><b>评价量规</b>：三种中心性正确（40%）、反例有见地（30%）、结论清晰（30%）。</li></ul>
-<span class="mod mod-theory">理论</span>
-<h3 class="sec-h" id="s610">6.10 思考题</h3>
-<ol><li>用你专业的某组关系（师承/合作/引用）画成网络，谁的中心性最高？这和你既有认知一致吗？</li><li>"被数字化得多"的人更中心——这会怎样扭曲我们对历史圈子的理解？</li><li>如果一封关键信件散佚，网络分析的结论会怎样改变？这提醒我们什么？</li></ol>
-<h2 class="part p3" id="part3">第三部分　拓展练习</h2>
+<h3 class="sec-h" id="s68">6.8 本章小结与思考</h3>
+<p>带走三件事：<b>图的语言</b>（节点/边/度/路径）、<b>三种中心性</b>（度/介数/接近，答不同问题）、<b>社群发现 + 偏见自觉</b>。网络让你看见"结构"，但结构不等于价值。</p>
+<h4>思考题</h4>
+<ol><li>用你专业的某组关系（师承/合作/引用）画成网络，谁的中心性最高？这和你既有认知一致吗？</li><li>"被数字化得多"的人更中心——这会怎样扭曲我们对历史圈子的理解？</li><li>如果一封关键信件散佚，网络分析的结论会怎样改变？这提醒我们什么？</li></ol><h3 class="sec-h" id="s69">6.9 学术前沿与延伸阅读</h3>
 <div class="callout frontier"><span class="f-tag">知识拓展</span><p>下表为通过 OpenAlex（开放学术图谱，聚合期刊/会议/预印本）、DBLP（CS 会议期刊，含 SIGIR/UIST/DH/IJDAR/EPIA）、arXiv（预印本）、CrossRef（期刊 DOI 元数据）、CORE（开放获取库）检索到的真实文献，按来源/被引排序，供延伸阅读与实验报告引用。</p>
 <table class="gtable"><thead><tr><th>来源</th><th>年份</th><th>标题（链接）</th><th>作者 / 场所</th></tr></thead><tbody><tr><td>CrossRef</td><td>2018</td><td><a href="https://doi.org/10.4018/978-1-5225-5097-6.ch001">Social Network Analysis</a></td><td>Advances in Business Information Systems and Analytics（被引 10）</td></tr><tr><td>CrossRef</td><td>2024</td><td><a href="https://doi.org/10.22148/001c.117486">Poet-Composer Collaborations in Modern Egyptian Song:  A Social Network Analysis Approach to Music History</a></td><td>Journal of Cultural Analytics（被引 1）</td></tr><tr><td>CrossRef</td><td>2018</td><td><a href="https://doi.org/10.1007/978-1-4939-7131-2_101435">Visual Social Network Analysis, Visual Analytics</a></td><td>Encyclopedia of Social Network Analysis and Mining</td></tr><tr><td>CrossRef</td><td>2025</td><td><a href="https://doi.org/10.4324/9781003507840-8">Relational Analytics and Social Network Analysis</a></td><td>AI, Analytics and Strategic Decision Making</td></tr><tr><td>CrossRef</td><td>2025</td><td><a href="https://doi.org/10.3102/ip.25.2184998">Strengthening Educational Research Curriculum through Network Curriculum Analytics &amp;amp;amp; Social Network Analysis</a></td><td>AERA 2025</td></tr><tr><td>CrossRef</td><td>2013</td><td><a href="https://doi.org/10.4135/9781452276311.n196">Network Theory/Social Network Analysis</a></td><td>Theory in Social and Cultural Anthropology: An Encyclopedia</td></tr><tr><td>CrossRef</td><td></td><td><a href="https://doi.org/10.1057/9781137379283.0012">Text Mining and Social Network Analysis</a></td><td>Predictive Analytics, Data Mining and Big Data</td></tr><tr><td>CrossRef</td><td>2017</td><td><a href="https://doi.org/10.4324/9781315640914-14">Network Analysis and Social Network Mapping</a></td><td>Digital Analytics for Marketing</td></tr></tbody></table>
-<p><b>课堂复现（检索即方法）</b>：下列代码直接调用 OpenAlex 免费 API 复现本模块文献检索（无需密钥）。</p>
+<p><b>课堂复现（检索即方法）</b>：下列代码直接调用 OpenAlex 免费 API 复现本章文献检索（无需密钥）。</p>
 <pre class="code" data-lang="python"><code>import urllib.request, urllib.parse, json
 q = 'data science digital humanities'
 url = 'https://api.openalex.org/works?search=' + urllib.parse.quote(q) + '&amp;per_page=10&amp;sort=cited_by_count:desc'
@@ -87,16 +125,12 @@ oa = json.loads(urllib.request.urlopen(url, timeout=30).read())
 for w in oa['results']:
     print(w['publication_year'], w['title'], '-&gt;', (w.get('primary_location') or {}).get('source', {}).get('display_name'))</code></pre>
 <p><b>误用警示</b>：① arXiv 预印本未经同行评审，引用须标 preprint 并追正式版；② 被引数代表影响力非结论正确；③ 商业库（WoS/Scopus/Elsevier/JSTOR/CNKI）本环境无订阅，需机构账号获取后再并入。</p>
-<p><b>与实验衔接</b>：将任一方法对照本模块实验改写数据集或提示词，即可形成有学术依据的结题报告。</p></div>
-<div class="callout src"><h4>模块六·中文核心期刊文献实证（V2.2·19 种图情档核心期刊）</h4><p>下表论文来自 19 种中文图情档核心期刊（中国图书馆学报、情报学报、情报资料工作、档案学通讯、大学图书馆学报、图书情报工作、数据分析与知识发现、情报杂志、情报理论与实践、图书与情报、档案学研究、图书馆杂志、图书情报知识、图书馆论坛、图书馆学研究、图书馆建设、情报科学、现代情报、信息资源管理学报），经 Web 检索（期刊官网 / CNKI 索引 / DOI 溯源）按主题核实得到真实文献（含 DOI/链接）。</p>
-<table class="gtable"><thead><tr><th>来源期刊</th><th>年份</th><th>标题（链接）</th><th>作者</th></tr></thead><tbody><tr><td>图书情报工作</td><td>2023</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2023.13.004">智慧图书馆的全数据体系研究</a></td><td>杨新涯, 文佩丹, 卓应忠</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.18.003">面向生成式人工智能(AIGC)的图书馆信息资源建设优化策略研究</a></td><td>丁遒劲, 苏静</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://www.lis.ac.cn/CN/abstract/abstract25470.shtml">智慧图书馆用户数据合规治理机制研究</a></td><td>张春春, 孙瑞英</td></tr><tr><td>数据分析与知识发现</td><td>2024</td><td><a href="https://doi.org/10.11925/infotech.2096-3467.2023.0422">基于开源情报的军事知识图谱问答智能服务研究</a></td><td>范俊杰, 马海群, 刘兴丽</td></tr><tr><td>情报理论与实践</td><td>2023</td><td><a href="https://doi.org/10.16353/j.cnki.1000-7490.2023.07.002">AIGC驱动的智慧图书馆转型:框架、路径与挑战</a></td><td>赵杨, 张雪, 范圣悦</td></tr><tr><td>图书与情报</td><td>2023</td><td><a href="https://doi.org/10.11968/tsyqb.1003-6938.2023027">数智驱动下智慧图书馆的场景应用与模型体系建构</a></td><td>于兴尚, 刘月, 谭洪, 徐中阳</td></tr><tr><td>大学图书馆学报</td><td>2024</td><td><a href="https://www.lis.ac.cn">基于用户关系管理的高校图书馆数字学术服务重塑</a></td><td>张更平, 陈红艺, 宁子晨, 慎金花</td></tr><tr><td>大学图书馆学报</td><td>2024</td><td><a href="https://www.lis.ac.cn">发挥学术资源优势,利用人工智能技术提升大学图书馆支撑个性化学习的能力</a></td><td>刘宏伟, 季莹, 高雨, 王晓丹</td></tr></tbody></table>
+<p><b>与实验衔接</b>：将任一方法对照本章实验改写数据集或提示词，即可形成有学术依据的结题报告。</p></div>
+<div class="callout src"><h4>第6章·中文核心期刊文献实证（V2.2·19 种图情档核心期刊）</h4><p>下表论文来自 19 种中文图情档核心期刊（中国图书馆学报、情报学报、情报资料工作、档案学通讯、大学图书馆学报、图书情报工作、数据分析与知识发现、情报杂志、情报理论与实践、图书与情报、档案学研究、图书馆杂志、图书情报知识、图书馆论坛、图书馆学研究、图书馆建设、情报科学、现代情报、信息资源管理学报），经 Web 检索（期刊官网 / CNKI 索引 / DOI 溯源）按主题核实得到真实文献（含 DOI/链接）。</p>
+<table class="gtable"><thead><tr><th>来源期刊</th><th>年份</th><th>标题（链接）</th><th>作者</th></tr></thead><tbody><tr><td>图书情报工作</td><td>2023</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2023.13.004">智慧图书馆的全数据体系研究</a></td><td>杨新涯, 文佩丹, 卓应忠</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://doi.org/10.13266/j.issn.0252-3116.2024.18.003">面向生成式人工智能(AIGC)的图书馆信息资源建设优化策略研究</a></td><td>丁遒劲, 苏静</td></tr><tr><td>图书情报工作</td><td>2024</td><td><a href="https://www.lis.ac.cn/CN/abstract/abstract25470.shtml">智慧图书馆用户数据合规治理机制研究</a></td><td>张春春, 孙瑞英</td></tr><tr><td>数据分析与知识发现</td><td>2024</td><td><a href="https://doi.org/10.11925/infotech.2096-3467.2023.0422">基于开源情报的军事知识图谱问答智能服务研究</a></td><td>范俊杰, 马海群, 刘兴丽</td></tr><tr><td>情报理论与实践</td><td>2023</td><td><a href="https://doi.org/10.16353/j.cnki.1000-7490.2023.07.002">AIGC驱动的智慧图书馆转型:框架、路径与挑战</a></td><td>赵杨, 张雪, 范圣悦</td></tr><tr><td>图书与情报</td><td>2023</td><td><a href="https://tsyqb.gslib.com.cn/CN/10.11968/tsyqb.1003-6938.2023027">数智驱动下智慧图书馆的场景应用与模型体系建构</a></td><td>于兴尚, 刘月, 谭洪, 徐中阳</td></tr><tr><td>大学图书馆学报</td><td>2024</td><td><a href="https://www.lis.ac.cn">基于用户关系管理的高校图书馆数字学术服务重塑</a></td><td>张更平, 陈红艺, 宁子晨, 慎金花</td></tr><tr><td>大学图书馆学报</td><td>2024</td><td><a href="https://www.lis.ac.cn">发挥学术资源优势,利用人工智能技术提升大学图书馆支撑个性化学习的能力</a></td><td>刘宏伟, 季莹, 高雨, 王晓丹</td></tr></tbody></table>
 <p><b>课堂复现（中文文献检索）</b>：这些期刊正式全文多见于 CNKI/万方/维普（本环境无订阅）。可在机构网络以「期刊名 + 主题词」检索，导出 BibTeX/RIS 后交我并入；DOI 可在 https://doi.org/&lt;DOI&gt; 溯源摘要。</p>
 <p><b>误用警示</b>：① 引用以期刊正式版本为准（年/卷/期/页）；② 回到原文核对方法与数据；③ 与本节实验的映射是"启发"而非"背书"。</p>
-<p><b>与实验衔接</b>：将上表任一中文方法（如中文知识图谱、机器学习人文应用）对照本模块实验改写，即可形成有本土学术依据的结题报告。</p></div>
-<h2 class="part p4" id="part4">第四部分　本章小结</h2>
-<span class="mod mod-ideo">小结</span>
-<h3 class="sec-h" id="s69">6.9 本章小结</h3>
-<p>带走三件事：<b>图的语言</b>（节点/边/度/路径）、<b>三种中心性</b>（度/介数/接近，答不同问题）、<b>社群发现 + 偏见自觉</b>。网络让你看见"结构"，但结构不等于价值。</p>
+<p><b>与实验衔接</b>：将上表任一中文方法（如中文知识图谱、机器学习人文应用）对照本章实验改写，即可形成有本土学术依据的结题报告。</p></div>
 <div class="readbox"><button class="btn" id="markRead" data-ch="6">标记为已读</button><span class="dot" id="readDot"></span><span>进度自动保存于本机浏览器</span></div>
 <div class="callout quote"><p><b>本章配套游戏</b>：<a href="模块六_关系织网.html">关系织网</a></p></div>
   </main>
