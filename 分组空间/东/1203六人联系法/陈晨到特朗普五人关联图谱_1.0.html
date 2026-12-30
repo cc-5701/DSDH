@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五人强制关联图谱 · 陈晨到特朗普</title>
+<style>
+:root{
+  --red:#961318;
+  --ink:#2b2622;
+  --paper:#f7f3e9;
+  --card:#fffdf7;
+  --line:#cbbfa6;
+  --muted:#7a7166;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","微软雅黑",sans-serif;line-height:1.8}
+.wrap{max-width:980px;margin:0 auto;padding:32px 24px 60px}
+.top{text-align:center;padding:14px 0 22px;border-top:3px double var(--line);border-bottom:3px double var(--line)}
+.top h1{font-family:"STSong","Source Han Serif SC","宋体",serif;font-weight:900;font-size:34px;color:var(--red);letter-spacing:5px;margin:16px 0 4px}
+.top p{margin:0;color:var(--muted);font-size:14px;letter-spacing:1px}
+.overview{margin:26px auto 34px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 10px 8px}
+.overview svg{width:100%;height:auto;display:block}
+.node{position:relative;display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:16px 22px}
+.seal{flex:0 0 60px;width:60px;height:60px;background:var(--red);color:#fff;font-family:"STSong","宋体",serif;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:4px;transform:rotate(-3deg)}
+.node .nm{font-family:"STSong","宋体",serif;font-size:22px;font-weight:900;color:#3a2f27}
+.node .rl{font-size:13px;color:var(--muted);margin-top:2px}
+.node .tag{margin-left:auto;font-size:12px;color:var(--red);border:1px solid var(--red);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.connector{height:26px;margin-left:29px;border-left:2px dotted var(--red);position:relative}
+.connector:after{content:"";position:absolute;left:-6px;bottom:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--red)}
+.edge{position:relative;margin-left:29px;padding:14px 22px 16px 24px;background:#f1ead9;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.edge:before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:2px;background:var(--line)}
+.edge .eh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.hop{background:var(--red);color:#fff;font-size:12px;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
+.rel{font-family:"STSong","宋体",serif;font-size:17px;font-weight:900;color:var(--red)}
+.str{font-size:11px;color:#fff;background:var(--red);border-radius:3px;padding:2px 8px}
+.str.softer{background:#8a8f7a}
+.edge p{margin:6px 0;font-size:14px;color:#4a4239}
+.src{font-size:12px;color:var(--muted);border-left:2px solid var(--line);padding-left:8px;margin-top:10px}
+.notes{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 24px}
+.notes h2{font-family:"STSong","宋体",serif;color:var(--red);font-size:19px;margin:0 0 10px;font-weight:900}
+.notes ul{margin:0;padding-left:20px;font-size:13px;color:#5c5146}
+.notes li{margin:6px 0}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+@media(max-width:600px){.top h1{font-size:25px}.node .tag{display:none}.node{padding:14px}.edge{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>五人强制关联图谱</h1>
+    <p>陈晨 → 陈云 → 田英章 → 卢中南 → 特朗普　｜　5 人 · 4 跳 · 未超 6 人上限</p>
+  </div>
+
+  <div class="overview">
+    <svg viewBox="0 0 900 112" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>五人关联链总览</title>
+      <desc>五个节点横向排列，前三跳为真实人际边，第四跳为国礼制度边</desc>
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#961318" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+      <line x1="112" y1="42" x2="248" y2="42" stroke="#961318" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="292" y1="42" x2="428" y2="42" stroke="#961318" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="472" y1="42" x2="608" y2="42" stroke="#961318" stroke-width="2" marker-end="url(#ar)"/>
+      <line x1="652" y1="42" x2="788" y2="42" stroke="#961318" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+      <text x="180" y="24" text-anchor="middle" font-size="12" fill="#7a7166">父子</text>
+      <text x="360" y="24" text-anchor="middle" font-size="12" fill="#7a7166">师徒</text>
+      <text x="540" y="24" text-anchor="middle" font-size="12" fill="#7a7166">同窗 · 挚友</text>
+      <text x="720" y="24" text-anchor="middle" font-size="12" fill="#961318">国礼书写 → 接受</text>
+      <circle cx="90" cy="42" r="22" fill="#961318"/>
+      <circle cx="270" cy="42" r="22" fill="#961318"/>
+      <circle cx="450" cy="42" r="22" fill="#961318"/>
+      <circle cx="630" cy="42" r="22" fill="#961318"/>
+      <circle cx="810" cy="42" r="22" fill="#185FA5"/>
+      <text x="90" y="42" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#fff" font-family="STSong,宋体,serif">陈</text>
+      <text x="270" y="42" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#fff" font-family="STSong,宋体,serif">陈</text>
+      <text x="450" y="42" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#fff" font-family="STSong,宋体,serif">田</text>
+      <text x="630" y="42" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#fff" font-family="STSong,宋体,serif">卢</text>
+      <text x="810" y="42" text-anchor="middle" dominant-baseline="central" font-size="18" fill="#fff" font-family="STSong,宋体,serif">特</text>
+      <text x="90" y="84" text-anchor="middle" font-size="14" fill="#2b2622" font-family="STSong,宋体,serif">陈晨</text>
+      <text x="270" y="84" text-anchor="middle" font-size="14" fill="#2b2622" font-family="STSong,宋体,serif">陈云</text>
+      <text x="450" y="84" text-anchor="middle" font-size="14" fill="#2b2622" font-family="STSong,宋体,serif">田英章</text>
+      <text x="630" y="84" text-anchor="middle" font-size="14" fill="#2b2622" font-family="STSong,宋体,serif">卢中南</text>
+      <text x="810" y="84" text-anchor="middle" font-size="14" fill="#2b2622" font-family="STSong,宋体,serif">特朗普</text>
+    </svg>
+  </div>
+
+  <div class="node">
+    <div class="seal">陈</div>
+    <div><div class="nm">陈晨</div><div class="rl">苏州大学档案学研究生 · 链条起点</div></div>
+    <div class="tag">你</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="edge">
+    <div class="eh"><span class="hop">1</span><span class="rel">父子关系</span><span class="str">直接事实</span></div>
+    <p>陈云是陈晨的父亲。这是整条链的起点，也是最无可争议的一跳——它是直接的血缘关系，不需要任何中介或推断。</p>
+    <div class="src">依据：父子血缘关系</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="node">
+    <div class="seal">陈</div>
+    <div><div class="nm">陈云</div><div class="rl">书法学习者 · 田英章门下学生</div></div>
+    <div class="tag">父亲</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="edge">
+    <div class="eh"><span class="hop">2</span><span class="rel">师徒关系</span><span class="str">直接事实</span></div>
+    <p>陈云是著名书法家田英章的学生。田英章是当代欧楷与硬笔书法的代表性人物，长期开办书法班、门生众多；陈云在其门下习书，构成真实的师徒传承，而非「都练书法」的领域类比。</p>
+    <div class="src">依据：田英章门下师徒传承</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="node">
+    <div class="seal">田</div>
+    <div><div class="nm">田英章</div><div class="rl">著名书法家 · 欧阳中石弟子</div></div>
+    <div class="tag">师承</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="edge">
+    <div class="eh"><span class="hop">3</span><span class="rel">大学同学 · 挚友</span><span class="str">可核验事实</span></div>
+    <p>田英章本人在讲课中明确说：「卢中南先生和我是同岁，我们俩在上大学时候是同学，我们私人关系也非常好。」报道指二人 1985 年同考入北京师范学院书法大专班、同师从欧阳中石；首都师范大学官网亦记载二人同为欧阳中石书法班学员，并曾同台录制《墨宝》节目。这是可核验的真实私交，不是「同为书法家」的硬凑。</p>
+    <div class="src">依据：田英章公开讲评课原话；首都师范大学官网；相关报道</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="node">
+    <div class="seal">卢</div>
+    <div><div class="nm">卢中南</div><div class="rl">书法家 · 田英章大学同窗</div></div>
+    <div class="tag">同窗</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="edge">
+    <div class="eh"><span class="hop">4</span><span class="rel">国礼书写者 → 接受者</span><span class="str softer">制度性事件边</span></div>
+    <p>2017 年 3 月习近平主席访美期间，卢中南书写的《九层之台，起于累土；千里之行，始于足下》作为国礼赠予时任美国总统特朗普。这一跳不是私人相识，而是「书写者—国礼—接受者」的公开制度性联系。前三跳均为真实人际边，此跳为事件边——按你「必须真实联系、不能仅靠同领域」的标准，它成立，但与前三者性质不同。</p>
+    <div class="src">依据：2017 年 3 月国礼赠送公开报道</div>
+  </div>
+
+  <div class="connector"></div>
+  <div class="node">
+    <div class="seal" style="background:#185FA5">特</div>
+    <div><div class="nm">特朗普</div><div class="rl">美国总统 · 国礼接受者</div></div>
+    <div class="tag">终点</div>
+  </div>
+
+  <div class="notes">
+    <h2>方法说明与边界</h2>
+    <ul>
+      <li>人数口径：主链共 5 人（含你与特朗普），4 跳，低于 6 人上限。</li>
+      <li>第 1—3 跳为真实人际边（父子、师徒、同学私交）；第 4 跳为国礼事件边，卢中南本人与特朗普并无私人交往。</li>
+      <li>此前「陈晨 → 奥尔特曼」因属于「领域—代表人物」的概念桥，已被否决，未采用。</li>
+      <li>若要求每一跳都必须是私人相识，则任何链条到国家元首一端都难以成立——国家元首与外国公民之间通常不存在可核验的私人关系。</li>
+    </ul>
+  </div>
+
+  <div class="foot">强制关联法：不要求相邻两人相识，只要求每一跳都有可解释、可核验的中介。</div>
+</div>
+</body>
+</html>

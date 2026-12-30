@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>杜甫与李世民 · 强迫联系图谱</title>
+<style>
+:root{
+  --paper:#f4ecd8;
+  --paper-light:#fbf6e9;
+  --ink:#2b2925;
+  --ink-soft:#61584a;
+  --cinnabar:#961318;
+  --cinnabar-soft:#c14b45;
+  --ochre:#a67c52;
+  --jade:#2f5d62;
+  --line:#c9b897;
+  --serif:"Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  --kai:"KaiTi","STKaiti",serif;
+  --sans:"Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.85;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 18% 22%,rgba(166,124,82,.07) 0,transparent 42%),
+    radial-gradient(circle at 82% 72%,rgba(150,19,24,.045) 0,transparent 46%),
+    repeating-linear-gradient(0deg,rgba(120,100,70,.022) 0 1px,transparent 1px 4px);
+}
+.paper{
+  max-width:1180px;
+  margin:0 auto;
+  padding:34px 42px 56px;
+  position:relative;
+}
+.paper::before,.paper::after{
+  content:"";
+  position:absolute;
+  top:0;bottom:0;
+  width:10px;
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+  opacity:.55;
+  pointer-events:none;
+}
+.paper::before{left:14px}
+.paper::after{right:14px}
+
+.hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:28px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:26px;
+}
+.eyebrow{
+  margin:0 0 8px;
+  font-size:13px;
+  letter-spacing:.5em;
+  color:var(--ochre);
+}
+.hero h1{
+  margin:0;
+  font-family:var(--serif);
+  font-size:52px;
+  font-weight:600;
+  letter-spacing:.08em;
+  line-height:1.2;
+}
+.hero h1 .x{color:var(--cinnabar);font-size:38px;padding:0 10px;font-weight:400}
+.subtitle{
+  margin:10px 0 14px;
+  font-family:var(--serif);
+  font-size:20px;
+  color:var(--ink-soft);
+  letter-spacing:.06em;
+}
+.hero blockquote{
+  margin:0;
+  font-family:var(--kai);
+  font-size:19px;
+  color:var(--ink);
+}
+.hero blockquote cite{
+  display:block;
+  font-family:var(--sans);
+  font-size:13px;
+  font-style:normal;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.seal-wrap{flex:none;padding-top:8px}
+.seal{
+  width:96px;height:96px;
+  border:3px solid var(--cinnabar);
+  border-radius:5px;
+  color:var(--cinnabar);
+  font-family:var(--serif);
+  font-size:18px;
+  font-weight:600;
+  letter-spacing:.1em;
+  line-height:1.35;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transform:rotate(-7deg);
+  box-shadow:inset 0 0 0 2px rgba(150,19,24,.14);
+}
+
+.divider{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  color:var(--ochre);
+  margin:42px 0 26px;
+  font-size:16px;
+}
+.divider::before,.divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--line),transparent);
+}
+
+.portraits{
+  display:grid;
+  grid-template-columns:1fr 92px 1fr;
+  align-items:center;
+  gap:16px;
+  margin-top:38px;
+}
+.portrait-card{
+  background:var(--paper-light);
+  border:1px solid var(--line);
+  padding:12px 12px 18px;
+  position:relative;
+}
+.portrait-card::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid rgba(166,124,82,.35);
+  pointer-events:none;
+}
+.frame{overflow:hidden;border:1px solid rgba(166,124,82,.5)}
+.frame img{
+  display:block;
+  width:100%;
+  height:370px;
+  object-fit:cover;
+  object-position:center 34%;
+  filter:sepia(.1) saturate(.9);
+}
+.portrait-card .caption{text-align:center;padding:14px 8px 0}
+.portrait-card h2{
+  margin:0;
+  font-family:var(--serif);
+  font-size:27px;
+  font-weight:600;
+  letter-spacing:.1em;
+}
+.portrait-card .years{
+  margin:2px 0 6px;
+  font-family:var(--serif);
+  font-size:16px;
+  color:var(--cinnabar);
+  letter-spacing:.14em;
+}
+.portrait-card .role{
+  margin:0;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+.gap-mark{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  color:var(--cinnabar);
+}
+.gap-mark span{font-family:var(--serif);font-size:44px;line-height:1}
+.gap-mark em{font-family:var(--serif);font-size:15px;font-style:normal}
+.gap-mark::before,.gap-mark::after{
+  content:"";
+  width:1px;
+  height:52px;
+  background:var(--line);
+}
+
+.section-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.section-head h2{
+  margin:0;
+  font-family:var(--serif);
+  font-size:28px;
+  font-weight:600;
+  letter-spacing:.08em;
+}
+.section-head p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+.graph-wrap{
+  margin-top:18px;
+  background:rgba(251,246,233,.66);
+  border:1px solid var(--line);
+  padding:10px 6px 2px;
+  overflow-x:auto;
+}
+.graph-wrap svg{display:block;width:100%;min-width:760px;height:auto}
+.edge{stroke-width:1;stroke:var(--line)}
+.edge.direct{stroke:var(--cinnabar)}
+.edge.medium{stroke:var(--jade);stroke-dasharray:7 5}
+.edge.idea{stroke:#9a8a70;stroke-dasharray:2 5}
+.ring-li{fill:none;stroke:var(--cinnabar);stroke-width:2}
+.ring-du{fill:none;stroke:var(--jade);stroke-width:2}
+svg .pt{font-family:var(--serif);font-size:17px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+svg .ps{font-family:var(--sans);font-size:13px;text-anchor:middle;fill:var(--ink-soft)}
+.bridge{cursor:pointer;outline:none}
+.bridge rect{fill:var(--paper-light);stroke:var(--ochre);stroke-width:1;transition:fill .18s,stroke-width .18s}
+.bridge.direct rect{stroke:var(--cinnabar);fill:#fbeceb}
+.bridge.medium rect{stroke:var(--jade)}
+.bridge.idea rect{stroke:#9a8a70;stroke-dasharray:5 4}
+.bridge:hover rect,.bridge.active rect{fill:#f3e2c6;stroke-width:2.5}
+.bridge:focus-visible rect{stroke-width:2.5}
+svg .bt{font-family:var(--serif);font-size:16px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+svg .bs{font-family:var(--sans);font-size:13px;text-anchor:middle;fill:var(--ink-soft)}
+
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:26px;
+  margin:14px 0 20px;
+  font-size:14px;
+  color:var(--ink-soft);
+}
+.legend i{display:inline-block;width:40px;vertical-align:middle;margin-right:8px;border-top:1px solid var(--line)}
+.legend .l1{border-color:var(--cinnabar)}
+.legend .l2{border-color:var(--jade);border-top-style:dashed}
+.legend .l3{border-color:#9a8a70;border-top-style:dotted}
+
+.detail{
+  background:var(--paper-light);
+  border:1px solid var(--line);
+  border-left:4px solid var(--cinnabar);
+  padding:20px 24px;
+  min-height:132px;
+}
+.detail-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.level{
+  font-size:12px;
+  color:#fff;
+  background:var(--cinnabar);
+  padding:2px 10px;
+  border-radius:2px;
+  letter-spacing:.08em;
+}
+.level.medium{background:var(--jade)}
+.level.idea{background:#8a7a63}
+.detail h3{
+  margin:0;
+  font-family:var(--serif);
+  font-size:22px;
+  font-weight:600;
+}
+.detail p{margin:10px 0 0;font-size:15px;color:var(--ink-soft)}
+.detail .source{font-size:13px;color:var(--ochre)}
+
+.tl{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.tl::before{
+  content:"";
+  position:absolute;
+  left:39px;top:14px;bottom:14px;
+  width:1px;
+  background:var(--line);
+}
+.tl li{
+  display:flex;
+  gap:24px;
+  align-items:flex-start;
+  margin-bottom:20px;
+  position:relative;
+}
+.tl .year{
+  flex:none;
+  width:58px;height:58px;
+  border-radius:50%;
+  border:1px solid var(--ochre);
+  background:var(--paper-light);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--serif);
+  font-size:17px;
+  color:var(--ochre);
+  position:relative;
+  z-index:1;
+}
+.tl li.key .year{border-color:var(--cinnabar);color:var(--cinnabar);background:#fbeceb}
+.tl h3{margin:2px 0 2px;font-family:var(--serif);font-size:18px;font-weight:600}
+.tl p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+.notes details{
+  border-bottom:1px dashed var(--line);
+  padding:12px 4px;
+}
+.notes summary{
+  cursor:pointer;
+  font-family:var(--serif);
+  font-size:17px;
+  font-weight:600;
+  color:var(--ink);
+}
+.notes details p{margin:8px 0 2px;font-size:15px;color:var(--ink-soft)}
+
+footer{
+  margin-top:44px;
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+.foot-seal{
+  border:1px solid var(--cinnabar);
+  color:var(--cinnabar);
+  padding:2px 8px;
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.1em;
+}
+
+@media(max-width:880px){
+  .paper{padding:24px 20px 44px}
+  .hero{flex-direction:column}
+  .hero h1{font-size:42px}
+  .portraits{grid-template-columns:1fr}
+  .gap-mark{flex-direction:row;padding:10px 0}
+  .gap-mark::before,.gap-mark::after{height:1px;width:60px}
+  .frame img{height:340px}
+  .detail h3{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">强 迫 联 系 法 · 可 视 化 实 验</p>
+      <h1>杜甫 <span class="x">×</span> 李世民</h1>
+      <p class="subtitle">相隔六十三年的神交：六座桥接起两个时代</p>
+      <blockquote>风尘三尺剑，社稷一戎衣。<cite>—— 杜甫《重经昭陵》</cite></blockquote>
+    </div>
+    <div class="seal-wrap"><div class="seal">神交<br>六十三载</div></div>
+  </header>
+
+  <section class="portraits" aria-label="人物画像">
+    <article class="portrait-card">
+      <div class="frame"><img src="images/li-shimin.png" alt="唐太宗李世民古风画像"></div>
+      <div class="caption">
+        <h2>唐太宗 · 李世民</h2>
+        <p class="years">598 — 649</p>
+        <p class="role">贞观之治开创者 · 因山为陵，长眠九嵕</p>
+      </div>
+    </article>
+    <div class="gap-mark" aria-label="相隔六十三年"><span>63</span><em>年</em></div>
+    <article class="portrait-card">
+      <div class="frame"><img src="images/du-fu.png" alt="杜甫古风画像"></div>
+      <div class="caption">
+        <h2>诗圣 · 杜甫</h2>
+        <p class="years">712 — 770</p>
+        <p class="role">以诗存史 · 两度凭临昭陵而赋诗</p>
+      </div>
+    </article>
+  </section>
+
+  <div class="divider"><span>❖</span></div>
+
+  <section class="graph" aria-label="关系图谱">
+    <div class="section-head">
+      <h2>六桥相连 · 关系图谱</h2>
+      <p>点击任一桥节点，查看对应证据与出处</p>
+    </div>
+    <div class="graph-wrap">
+      <svg viewBox="0 0 960 560" role="img" aria-label="杜甫与李世民六座桥接关系图谱" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="clipLi"><circle cx="100" cy="280" r="56"/></clipPath>
+          <clipPath id="clipDu"><circle cx="860" cy="300" r="56"/></clipPath>
+        </defs>
+
+        <line class="edge direct" x1="139" y1="246" x2="340" y2="69"/>
+        <line class="edge direct" x1="822" y1="264" x2="620" y2="69"/>
+        <line class="edge medium" x1="146" y1="255" x2="340" y2="149"/>
+        <line class="edge medium" x1="816" y1="272" x2="620" y2="149"/>
+        <line class="edge medium" x1="151" y1="269" x2="340" y2="229"/>
+        <line class="edge medium" x1="810" y1="285" x2="620" y2="229"/>
+        <line class="edge medium" x1="152" y1="286" x2="340" y2="309"/>
+        <line class="edge medium" x1="808" y1="302" x2="620" y2="309"/>
+        <line class="edge idea" x1="147" y1="301" x2="340" y2="389"/>
+        <line class="edge idea" x1="811" y1="318" x2="620" y2="389"/>
+        <line class="edge idea" x1="141" y1="312" x2="340" y2="469"/>
+        <line class="edge idea" x1="818" y1="330" x2="620" y2="469"/>
+
+        <image href="images/li-shimin.png" x="44" y="224" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipLi)"/>
+        <circle class="ring-li" cx="100" cy="280" r="56"/>
+        <text class="pt" x="100" y="358">李世民</text>
+        <text class="ps" x="100" y="380">598 — 649</text>
+
+        <image href="images/du-fu.png" x="804" y="244" width="112" height="112" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipDu)"/>
+        <circle class="ring-du" cx="860" cy="300" r="56"/>
+        <text class="pt" x="860" y="378">杜甫</text>
+        <text class="ps" x="860" y="400">712 — 770</text>
+
+        <g class="bridge direct" data-id="zhaoling" tabindex="0" role="button" aria-label="昭陵">
+          <rect x="340" y="40" width="280" height="58" rx="8"/>
+          <text class="bt" x="480" y="64">昭陵｜杜诗两度凭临</text>
+          <text class="bs" x="480" y="84">《行次昭陵》《重经昭陵》</text>
+        </g>
+        <g class="bridge medium" data-id="clan" tabindex="0" role="button" aria-label="京兆杜氏">
+          <rect x="340" y="120" width="280" height="58" rx="8"/>
+          <text class="bt" x="480" y="144">京兆杜氏｜杜如晦</text>
+          <text class="bs" x="480" y="164">郡望同宗，非近亲直系</text>
+        </g>
+        <g class="bridge medium" data-id="institution" tabindex="0" role="button" aria-label="制度链">
+          <rect x="340" y="200" width="280" height="58" rx="8"/>
+          <text class="bt" x="480" y="224">贞观 → 开元 → 安史</text>
+          <text class="bs" x="480" y="244">制度链：盛世遗产与乱世诗史</text>
+        </g>
+        <g class="bridge medium" data-id="exam" tabindex="0" role="button" aria-label="科举">
+          <rect x="340" y="280" width="280" height="58" rx="8"/>
+          <text class="bt" x="480" y="304">科举｜野无遗贤</text>
+          <text class="bs" x="480" y="324">747 年应试全体落第</text>
+        </g>
+        <g class="bridge idea" data-id="ideal" tabindex="0" role="button" aria-label="致君尧舜">
+          <rect x="340" y="360" width="280" height="58" rx="8"/>
+          <text class="bt" x="480" y="384">致君尧舜上</text>
+          <text class="bs" x="480" y="404">杜甫理想与贞观样板</text>
+        </g>
+        <g class="bridge idea" data-id="zhenguan" tabindex="0" role="button" aria-label="贞观政要">
+          <rect x="340" y="440" width="280" height="58" rx="8"/>
+          <text class="bt" x="480" y="464">《贞观政要》</text>
+          <text class="bs" x="480" y="484">开元成书，杜甫同时代</text>
+        </g>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="l1"></i>直接证据：陵寝与杜诗</span>
+      <span><i class="l2"></i>间接链：制度与家族中介</span>
+      <span><i class="l3"></i>观念类比：理想与文本镜像</span>
+    </div>
+    <div class="detail" id="detail">
+      <div class="detail-head">
+        <span class="level" id="d-level">直接证据</span>
+        <h3 id="d-title">昭陵｜杜诗两度凭临</h3>
+      </div>
+      <p id="d-text">杜甫两度经过唐太宗昭陵并留下诗篇。《行次昭陵》有“直词宁戮辱，贤路不崎岖”，《重经昭陵》有“风尘三尺剑，社稷一戎衣”，于陵前追想贞观气象，反观自身所处乱世。</p>
+      <p class="source">出处：<span id="d-source">《全唐诗》卷225</span></p>
+    </div>
+    <details style="margin-top:18px;background:var(--paper-light);border:1px solid var(--line);border-radius:6px;padding:12px 18px">
+      <summary style="cursor:pointer;color:var(--cinnabar);font-weight:600">六桥证据速览（点击展开）</summary>
+      <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:14px">
+        <tr style="background:var(--paper)"><th style="border:1px solid var(--line);padding:6px 10px;text-align:left">桥</th><th style="border:1px solid var(--line);padding:6px 10px;text-align:left">强度</th><th style="border:1px solid var(--line);padding:6px 10px;text-align:left">证据要点</th></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px 10px">昭陵</td><td style="border:1px solid var(--line);padding:6px 10px">直接</td><td style="border:1px solid var(--line);padding:6px 10px">《行次昭陵》《重经昭陵》，《全唐诗》卷225</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px 10px">京兆杜氏</td><td style="border:1px solid var(--line);padding:6px 10px">间接</td><td style="border:1px solid var(--line);padding:6px 10px">同郡望远支，杜如晦为太宗朝宰相；非近亲</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px 10px">制度链</td><td style="border:1px solid var(--line);padding:6px 10px">间接</td><td style="border:1px solid var(--line);padding:6px 10px">贞观之治 → 开元盛世 → 安史乱后「诗史」</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px 10px">科举</td><td style="border:1px solid var(--line);padding:6px 10px">间接</td><td style="border:1px solid var(--line);padding:6px 10px">天宝六载（747）「野无遗贤」全体落第，杜甫在列</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px 10px">致君尧舜</td><td style="border:1px solid var(--line);padding:6px 10px">观念</td><td style="border:1px solid var(--line);padding:6px 10px">杜甫政治理想与贞观样板形成参照</td></tr>
+        <tr><td style="border:1px solid var(--line);padding:6px 10px">《贞观政要》</td><td style="border:1px solid var(--line);padding:6px 10px">观念</td><td style="border:1px solid var(--line);padding:6px 10px">吴兢开元年间编成，与杜甫同时代的知识语境</td></tr>
+      </table>
+      <p style="margin:10px 0 0;color:var(--ink-soft)">读取原则：实线为直接证据，虚线为家族／制度中介，点线为观念类比；二人相隔 63 年，无同时交集，全部为后设联系。</p>
+    </details>
+  </section>
+
+  <div class="divider"><span>❖</span></div>
+
+  <section class="timeline" aria-label="证据年表">
+    <div class="section-head">
+      <h2>证据年表</h2>
+      <p>按时间排序 · 六十三年的空档由制度遗产而非个人交往填平</p>
+    </div>
+    <ol class="tl">
+      <li class="key"><span class="year">649</span><div><h3>李世民卒，昭陵营建</h3><p>因山为陵，贞观时代终结。</p></div></li>
+      <li><span class="year">712</span><div><h3>杜甫生</h3><p>开元盛世，距太宗卒六十三年。</p></div></li>
+      <li><span class="year">720s</span><div><h3>《贞观政要》成书</h3><p>吴兢编于开元年间，与杜甫为同时代人。</p></div></li>
+      <li><span class="year">747</span><div><h3>野无遗贤，应试全落第</h3><p>李林甫主其事，杜甫困守长安十年。</p></div></li>
+      <li class="key"><span class="year">758</span><div><h3>杜甫两谒昭陵并赋诗</h3><p>《行次昭陵》《重经昭陵》；系年尚有争议。</p></div></li>
+      <li><span class="year">770</span><div><h3>杜甫卒</h3><p>“诗史”收束盛唐之变。</p></div></li>
+    </ol>
+  </section>
+
+  <div class="divider"><span>❖</span></div>
+
+  <section class="notes" aria-label="不确定项与覆盖范围">
+    <div class="section-head"><h2>不确定项与覆盖范围</h2></div>
+    <details open>
+      <summary>系年与成书年代</summary>
+      <p>两首昭陵诗的具体系年存在分歧：有研究系《重经昭陵》于乾元元年（758），亦有梳理认为写作时间尚无定论；年表中的 758 应理解为常用系年而非定论。《贞观政要》可确定为开元年间编纂，进奏时间有开元十七年（729）后、开元天宝之际等不同判断，故标为“720s”。</p>
+    </details>
+    <details>
+      <summary>宗族关系</summary>
+      <p>杜甫属京兆杜氏襄阳远支，自称杜预十三叶孙；杜如晦、杜淹出自京兆杜氏本支，为太宗朝宰相。可称同郡望、远支同宗，但唐代攀附著姓风气普遍，不宜表述为近亲或直接师承。</p>
+    </details>
+    <details>
+      <summary>未覆盖内容</summary>
+      <p>本图谱覆盖六条桥接路径与六个时间节点；未纳入第三方中介节点（魏征、房玄龄、李白、安禄山等）、诗文形式比较（太宗《帝京篇》与杜甫长安诗的镜像关系）及书法文物线索（昭陵六骏）。二人无同时交集，全部关系均为后设联系。</p>
+    </details>
+  </section>
+
+  <footer>
+    <span>据史料整理 · 人物画像为 AI 生成示意，非历史写真</span>
+    <span class="foot-seal">以诗存史</span>
+  </footer>
+
+</div>
+<script>
+const bridgeData={
+  zhaoling:{level:"直接证据",levelClass:"",title:"昭陵｜杜诗两度凭临",text:"杜甫两度经过唐太宗昭陵并留下诗篇。《行次昭陵》有“直词宁戮辱，贤路不崎岖”，《重经昭陵》有“风尘三尺剑，社稷一戎衣”，于陵前追想贞观气象，反观自身所处乱世。",source:"《全唐诗》卷225"},
+  clan:{level:"间接链",levelClass:"medium",title:"京兆杜氏｜杜如晦",text:"杜甫属京兆杜氏襄阳远支，自称杜预十三叶孙；杜如晦、杜淹出自京兆杜氏本支，为太宗朝宰相。此为郡望层面的远支同宗，并非近亲直系。",source:"《元和姓纂》《旧唐书·杜甫传》"},
+  institution:{level:"间接链",levelClass:"medium",title:"贞观 → 开元 → 安史",text:"贞观之治是开元盛世的制度样板；安史之乱后，杜甫以诗歌记录时代崩坏，“诗史”由此成为盛衰转折的见证。",source:"《旧唐书》《新唐书》"},
+  exam:{level:"间接链",levelClass:"medium",title:"科举｜野无遗贤",text:"天宝六载（747），玄宗诏“通一艺者”到长安应试；李林甫以“野无遗贤”为由使全体落第，杜甫在列，此后困居长安十年。",source:"《新唐书·杜甫传》等"},
+  ideal:{level:"观念类比",levelClass:"idea",title:"致君尧舜上",text:"杜甫“致君尧舜上，再使风俗淳”的政治理想，与贞观之治作为后世明君治世的样板形成参照；此为观念层面的呼应，非事实交往。",source:"《奉赠韦左丞丈二十二韵》"},
+  zhenguan:{level:"观念类比",levelClass:"idea",title:"《贞观政要》",text:"吴兢所编《贞观政要》成于开元年间，与杜甫生卒（712—770）同时代，构成唐人回望贞观的知识背景。",source:"《贞观政要》序及《四库全书总目》提要"}
+};
+const levelEl=document.getElementById("d-level");
+const titleEl=document.getElementById("d-title");
+const textEl=document.getElementById("d-text");
+const sourceEl=document.getElementById("d-source");
+function activate(id){
+  const d=bridgeData[id];
+  if(!d)return;
+  levelEl.textContent=d.level;
+  levelEl.className="level "+d.levelClass;
+  titleEl.textContent=d.title;
+  textEl.textContent=d.text;
+  sourceEl.textContent=d.source;
+  document.querySelectorAll(".bridge").forEach(function(g){
+    g.classList.toggle("active",g.dataset.id===id);
+  });
+}
+document.querySelectorAll(".bridge").forEach(function(g){
+  g.addEventListener("click",function(){activate(g.dataset.id)});
+  g.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(g.dataset.id)}
+  });
+});
+activate("zhaoling");
+</script>
+</body>
+</html>
