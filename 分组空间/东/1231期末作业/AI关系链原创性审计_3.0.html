@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 生成人物关系链的原创性验证与审计 · 期末分享</title>
+<style>
+:root{--red:#961318;--ink:#2b2622;--paper:#f7f3e9;--card:#fffdf7;--line:#cbbfa6;--muted:#6f665b;--green:#0f6e56;--blue:#185fa5;--warn:#a32d2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","微软雅黑",sans-serif;font-size:20px;line-height:1.7}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 28px 90px}
+.slide{display:none;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:10px;padding:34px 42px;min-height:620px;position:relative}
+.slide.active{display:block}
+.slide h1{font-family:"思源宋体 Heavy","STSong","SimSun",serif;font-size:38px;color:var(--red);margin:0 0 10px;letter-spacing:1px}
+.slide h2{font-family:"STSong","SimSun",serif;font-size:30px;color:var(--red);margin:0 0 18px}
+.slide h3{font-size:22px;color:var(--ink);margin:18px 0 8px}
+.slide p{margin:10px 0}
+.slide .kicker{font-size:18px;color:var(--muted);letter-spacing:1px;margin-bottom:18px}
+.slide .time{position:absolute;top:26px;right:36px;font-size:16px;color:var(--muted);border:1px solid var(--line);border-radius:16px;padding:3px 12px}
+.big{font-size:25px;line-height:1.65;font-weight:500;color:var(--ink);border-left:5px solid var(--red);padding:12px 18px;background:#f1ead9;margin:20px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.panel{background:#f7f3e9;border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.panel h3{margin-top:0;color:var(--red)}
+ul{margin:8px 0;padding-left:26px}
+li{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:18px;margin:12px 0}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:#f1ead9;color:var(--red);font-weight:500}
+code{font-family:Consolas,"Courier New",monospace;font-size:17px;background:#f1ead9;padding:2px 6px;border-radius:4px}
+.tabs{display:flex;gap:10px;margin:16px 0 20px;flex-wrap:wrap}
+button{font-family:inherit;font-size:18px;padding:8px 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button.on{background:var(--red);color:#fff;border-color:var(--red)}
+button:hover{border-color:var(--red)}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:18px 0;padding:20px;background:#f1ead9;border-radius:8px}
+.node{background:var(--red);color:#fff;border-radius:6px;padding:10px 16px;font-size:20px;white-space:nowrap}
+.node.end{background:var(--blue)}
+.link{display:flex;flex-direction:column;align-items:center;min-width:130px}
+.link .line{width:100%;height:3px;background:var(--green);position:relative}
+.link .line.bad{background:var(--warn);border-top:3px dashed var(--warn);height:0}
+.link .lab{font-size:16px;color:var(--green);margin-top:6px;text-align:center}
+.link .lab.bad{color:var(--warn);font-weight:500}
+.note{font-size:18px;color:var(--muted);margin-top:10px}
+.badge{display:inline-block;font-size:16px;color:#fff;background:var(--green);border-radius:4px;padding:2px 9px;margin-right:6px}
+.badge.b2{background:var(--blue)}.badge.b3{background:var(--warn)}
+.layer{display:none;background:#f1ead9;border-left:5px solid var(--red);padding:16px 20px;border-radius:6px;margin-top:14px}
+.layer.on{display:block}
+.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.metric div{background:#f7f3e9;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:18px}
+.metric b{display:block;color:var(--red);font-size:20px;margin-bottom:4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:10px 0;display:flex;justify-content:center;align-items:center;gap:18px;z-index:9}
+nav span{font-size:17px;color:var(--muted);min-width:80px;text-align:center}
+.foot{text-align:center;font-size:16px;color:var(--muted);margin-top:22px}
+@media(max-width:760px){.cols,.metric{grid-template-columns:1fr}.slide{padding:24px 20px;min-height:auto}.slide h1{font-size:28px}.time{position:static;display:inline-block;margin-bottom:10px}}
+@media print{nav{display:none}.slide{display:block;page-break-after:always;border:1px solid var(--line);min-height:auto;margin-bottom:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="slide active">
+  <div class="time">建议 0.5 分钟</div>
+  <div class="kicker">数据科学与数字人文研究 · 期末课堂分享</div>
+  <h1>AI 生成人物关系链的原创性验证与审计</h1>
+  <div class="big">面向 AI 生成的多跳人物关系链，提出「最小证据边分解—先验查新—多模型反例质询—人工溯源定级」四层逐跳审计方法，并以「证据覆盖率」与「概念桥占比」作为可量化判据。</div>
+  <p>陈晨｜20264203036｜苏州大学历史文化学院 · 信息资源管理（档案学方向）研一</p>
+  <p class="note">操作：点击底部按钮或按 ← → 键翻页</p>
+</section>
+
+<section class="slide">
+  <div class="time">建议 1.5 分钟</div>
+  <h2>一、问题缘起：一次真实的关系链否决</h2>
+  <p>「六人联系法」作业要求将本人与特朗普在 6 人内建立联系。AI 先后给出两条结构完整的方案，均被当场否决：</p>
+  <div class="tabs" id="chainTabs">
+    <button class="on" onclick="chain(0)">伪链 A（概念桥）</button>
+    <button onclick="chain(1)">伪链 B（概念桥）</button>
+    <button onclick="chain(2)">真实链（5 人）</button>
+  </div>
+  <div class="chain" id="chainBox"></div>
+  <div id="chainNote" class="note"></div>
+  <div class="big" style="margin-top:22px">核心问题：<strong>以「领域相关性」替代「事实邻接性」</strong>——命名实体真实、语气自信、结构完整，却在关键一跳偷换了关系性质，即<strong>概念桥</strong>。</div>
+</section>
+
+<section class="slide">
+  <div class="time">建议 1 分钟</div>
+  <h2>二、问题后果、价值点与证据边分级</h2>
+  <div class="cols">
+    <div class="panel"><h3>若不甄别的后果</h3><ul><li>「原创性幻觉」：表面新颖，实为语义拼接</li><li>概念桥混入关系图谱后难以凭直知识别</li><li>课程作业与学术写作中的隐蔽失真</li></ul></div>
+    <div class="panel"><h3>三维价值</h3><ul><li><span class="badge">教学</span>为强迫联系法提供真实性判据</li><li><span class="badge b2">方法</span>把原创性判断转为可复核的证据链审计</li><li><span class="badge b3">伦理</span>降低伪关联与幻觉引用风险</li></ul></div>
+  </div>
+  <h3>证据边四级分类（L1 输出）</h3>
+  <table><tr><th>级别</th><th>定义</th><th>示例</th></tr>
+  <tr><td>① 血缘／亲缘</td><td>可直接核验的家庭关系</td><td>陈晨 → 陈云（父子）</td></tr>
+  <tr><td>② 师承／同学私交</td><td>有本人陈述或机构记录</td><td>陈云 → 田英章；田英章 → 卢中南</td></tr>
+  <tr><td>③ 制度性事件边</td><td>非私人相识，由公开事件连接</td><td>卢中南 → 特朗普（2017 年国礼）</td></tr>
+  <tr><td>④ 概念桥（须拦截）</td><td>以「同领域」「代表人物」推演</td><td>陈晨 → 奥尔特曼（学 AI 安全）</td></tr></table>
+</section>
+
+<section class="slide">
+  <div class="time">建议 1.5 分钟</div>
+  <h2>三、创新性证明：传统方式查新</h2>
+  <p>按传统路径做先验查新；检索式中 <code>OR</code> 为逻辑或、<code>AND</code> 为逻辑与，<strong>实际命中数需在 CNKI 与专利库实检后回填</strong>：</p>
+  <table><tr><th>检索库</th><th>检索式</th><th>检索目的</th></tr>
+  <tr><td>CNKI（主题／篇名）</td><td><code>("关系链" OR "多跳关系" OR "知识图谱") AND ("原创性" OR "真实性验证" OR "幻觉检测")</code></td><td>是否已有面向多跳人物链的逐跳审计方法</td></tr>
+  <tr><td>CNKI（主题）</td><td><code>("大模型" OR "生成式人工智能") AND ("证据链" OR "溯源") AND "审计"</code></td><td>人机协作审计流程的既有研究</td></tr>
+  <tr><td>国家知识产权局</td><td><code>关系链 AND (原创性 OR 真实性) AND (核验 OR 审计)</code></td><td>是否存在同类方法专利</td></tr>
+  <tr><td>arXiv / WoS</td><td><code>LLM AND knowledge graph AND verification AND evidence chain</code></td><td>国际前沿的对应工作</td></tr></table>
+  <div class="cols">
+    <div class="panel"><h3>邻近工作及其边界</h3><ul><li><b>GenVer</b>（arXiv:2611.07780）：三元组与自然语言表述联合编码比对，FactFB 准确率 88.56%–91.52%；揭示语义漂移与高置信度错误；对象为<b>单条三元组</b></li><li><b>多 LLM + RAG 临床知识图谱</b>（arXiv:2601.01844）：检索增强生成、多模型共识与本体对齐；对象为<b>特定领域文本</b></li></ul></div>
+    <div class="panel"><h3>本方案的增量</h3><ul><li>面向<b>多跳人物关系链</b>，而非单条三元组或领域文本</li><li>合并「传统查新先验 + 多模型只找反例 + 人工逐跳定级并显式拦截概念桥」</li><li class="note">边界：查新只证明「未检索到」，最终以 CNKI／专利库实检为准</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="time">建议 1 分钟</div>
+  <h2>四、为何不以大模型直接判定原创性？</h2>
+  <ol>
+    <li><b>自证偏差</b>：同一模型既生成又评判，倾向于认可自身输出。</li>
+    <li><b>语义相似度替代事实核验</b>：难以稳定区分「主题相近」与「事实相邻」，这正是概念桥的成因。</li>
+    <li><b>置信度与正确性解耦</b>：GenVer 案例表明模型会「高置信度地答错」，置信度不能作为证据。</li>
+    <li><b>查新不可追溯</b>：对 CNKI、专利库覆盖不完整，可能虚构「未被研究过」，且无法给出可复核检索式。</li>
+    <li><b>生成解释不忠实</b>：自述「证据」可能出现语义漂移、遗漏实体或改变关系类型。</li>
+  </ol>
+  <div class="big">结论：大模型可作「反例生成器」，不可充当「原创性裁判」；裁决权应回归可追溯的外部证据与人工核验。</div>
+</section>
+
+<section class="slide">
+  <div class="time">建议 1 分钟</div>
+  <h2>五、验证方案：四层逐跳审计</h2>
+  <div class="tabs" id="layerTabs">
+    <button class="on" onclick="layer(0)">L1 结构分解</button>
+    <button onclick="layer(1)">L2 传统查新</button>
+    <button onclick="layer(2)">L3 多模型质询</button>
+    <button onclick="layer(3)">L4 人工溯源定级</button>
+  </div>
+  <div id="layerBox"></div>
+  <div class="metric">
+    <div><b>证据覆盖率</b>有可核验出处的边数 ÷ 总边数</div>
+    <div><b>概念桥占比</b>概念桥边数 ÷ 总边数</div>
+    <div><b>通过条件</b>查新无同名方案 ＋ 覆盖率 100% ＋ 概念桥占比 0</div>
+  </div>
+  <p class="note">案例对照：伪链「陈晨 → 奥尔特曼」在 L1 即被识别为概念桥并拦截；真实链第四跳须标注为制度性事件边，不得夸大为私人相识。</p>
+</section>
+
+<section class="slide">
+  <div class="time">建议 1 分钟</div>
+  <h2>六、隐私与伦理</h2>
+  <div class="cols">
+    <div class="panel"><h3>风险识别</h3><ul><li>涉及非公众人物（本人及亲属）与公众人物，关联风险等级不同</li><li>课程问卷含姓名、IP、家乡，公开后存在<b>再识别风险</b></li><li>将制度性事件边表述为私人相识，构成误导</li></ul></div>
+    <div class="panel"><h3>解决措施</h3><ul><li><b>分级脱敏与知情同意</b>：非公众人物用关系代称或仅留姓氏，发布前取得同意；公众人物仅引公开报道</li><li><b>最小必要原则</b>：不采集证件号与住址；问卷删 IP 与时间戳，家乡统一至省级</li><li><b>如实标注边性质</b>：区分真实人际边与制度性事件边</li><li><b>可追溯与撤回</b>：披露 AI 参与程度，保留检索式与核验日期，当事人可要求撤回</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="time">建议 0.5 分钟</div>
+  <h2>七、一句话概括与讨论</h2>
+  <div class="big">将 AI 生成的人物关系链分解为最小证据边，以 CNKI 与专利库查新为先验、以多模型交叉质询找反例、以人工逐跳溯源定级为裁决的原创性审计方法。</div>
+  <h3>留给 5 分钟点评讨论</h3>
+  <ol>
+    <li>制度性事件边（如国礼书写者与接受者）应计入真实关系，还是必须单列？不同口径如何影响判定结论？</li>
+    <li>若人工逐跳溯源成本过高，能否以「证据强度 ＋ 抽样比例」替代全量核验？可接受的风险阈值如何设定？</li>
+    <li>查新只能证明「未检索到」，审计报告应如何表述这一不确定性，才不超出证据边界？</li>
+  </ol>
+  <p class="foot">参考：GenVer (arXiv:2611.07780)；Clinical KG with Multi-LLMs via RAG (arXiv:2601.01844)；本学期「六人联系法」作业过程记录</p>
+</section>
+
+</div>
+<nav>
+  <button onclick="go(-1)">← 上一页</button>
+  <span id="pg">1 / 8</span>
+  <button onclick="go(1)">下一页 →</button>
+</nav>
+<script>
+var slides=document.querySelectorAll('.slide'), idx=0;
+var chains=[
+ {nodes:["陈晨","奥尔特曼","孙正义","特朗普"],labels:["概念桥：学AI安全→该领域代表人物","事实边：白宫同台宣布项目","事实边：同日发布会"],bad:[1,0,0],note:"伪链 A：第一跳以「领域相关性」替代「事实邻接性」，当场否决。"},
+ {nodes:["陈晨","黄仁勋","特朗普"],labels:["概念桥：AI安全→算力芯片","事实边：同乘专机"],bad:[1,0],note:"伪链 B：第一跳仍为概念桥，同一缺陷重复出现。"},
+ {nodes:["陈晨","陈云","田英章","卢中南","特朗普"],labels:["血缘·父子","师承·师徒","同学·私交","制度性事件边（国礼）"],bad:[0,0,0,0],note:"真实链：前三跳为可核验人际边；第四跳为「书写者—国礼—接受者」制度性事件边，非私人相识。共 5 人。"}
+];
+var layers=[
+ "<h3>L1 结构分解</h3><div class='layer on'>将链条拆为最小边集 (A, 关系类型, B)，逐边标注血缘／师承／同学私交／制度性事件／概念桥。<p class='note'>输出：边清单。作用：使「一跳到底」的模糊表述无法藏身。</p></div>",
+ "<h3>L2 传统查新（先验）</h3><div class='layer on'>按第三节检索式在 CNKI 与国家知识产权局专利库执行查新，记录检索式、日期与命中数。<p class='note'>输出：查新表。作用：以可复核的外部记录替代模型对「是否原创」的直觉判断。</p></div>",
+ "<h3>L3 多模型交叉质询</h3><div class='layer on'>由不同厂商模型对每条边提出可证伪问题与反例假设，要求给出可定位出处；<b>只找反例，不判原创</b>。<p class='note'>输出：反例与出处清单。作用：以模型差异暴露单一模型的盲区。</p></div>",
+ "<h3>L4 人工溯源定级</h3><div class='layer on'>逐边核对原始文献与公开报道，按证据强度分级；任一边为概念桥即判定该链不满足事实链标准，并保留检索记录以备撤回。<p class='note'>输出：审计结论。裁决权归人工，过程全程留痕。</p></div>"
+];
+function show(i){idx=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,k){s.classList.toggle('active',k===idx)});document.getElementById('pg').textContent=(idx+1)+' / '+slides.length;}
+function go(d){show(idx+d)}
+function chain(k){var c=chains[k],h='';for(var i=0;i<c.nodes.length;i++){h+='<div class="node'+(i===c.nodes.length-1?' end':'')+'">'+c.nodes[i]+'</div>';if(i<c.labels.length){var b=c.bad[i];h+='<div class="link"><div class="line'+(b?' bad':'')+'"></div><div class="lab'+(b?' bad':'')+'">'+c.labels[i]+'</div></div>';}}document.getElementById('chainBox').innerHTML=h;document.getElementById('chainNote').textContent=c.note;document.querySelectorAll('#chainTabs button').forEach(function(x,j){x.classList.toggle('on',j===k)});}
+function layer(k){document.getElementById('layerBox').innerHTML=layers[k];document.querySelectorAll('#layerTabs button').forEach(function(x,j){x.classList.toggle('on',j===k)});}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);});
+chain(0);layer(0);show(0);
+</script>
+</body>
+</html>
